@@ -11,5 +11,5 @@ until pg_isready -h "${DB_HOST}" -p "${DB_PORT}" -U "${DB_USER}" -d "${DB_NAME}"
   sleep 2
 done
 
-echo "Starting Flask dev server (debug mode)..."
+echo "Starting Flask dev server..."
 exec python app.py

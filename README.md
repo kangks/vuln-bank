@@ -1,3 +1,20 @@
+> # INTENTIONALLY VULNERABLE: TRAINING FORK, LOCALHOST ONLY
+>
+> **Never deploy this app, expose it to a network, or enter real data.** It contains serious security flaws on purpose.
+>
+> This is a modified fork of [Commando-X/vuln-bank](https://github.com/Commando-X/vuln-bank), based on commit [`125e859`](https://github.com/Commando-X/vuln-bank/commit/125e85931916686a02cd564092caf7f8001c513f). All credit for the application goes to its original author. The [MIT licence](LICENSE.md) is unchanged. This fork is not affiliated with or endorsed by the upstream project.
+>
+> **Changed in this fork, to contain the app on one machine:**
+>
+> - One published port, bound to `127.0.0.1` (default `8101`, set with `LAB_PORT`). The database has no published port.
+> - Flask debug mode is off by default. The web container runs as a non-root user with no Linux capabilities.
+> - `docker-compose.yml` no longer mounts the Docker socket or the uploads folder, and no longer runs `autoheal` or `xss-cleaner`.
+> - Python 3.12 and PostgreSQL 17, pinned by digest, plus exact pins for transitive packages.
+>
+> **Not changed:** the application's vulnerabilities, `merchant_payments.py`, `auth.py`, `database.py` and `tests/`. Upstream's workflow files are still in `.github/workflows`, but GitHub Actions is disabled on this fork. Do not enable it.
+>
+> Start it with `docker compose up -d --build --wait`, open `http://127.0.0.1:8101`, and remove it with `docker compose down -v`. The rest of this file is the upstream README. Where it mentions port 5000 or 80, `autoheal`, the XSS cleaner or debug mode, the list above applies instead.
+
 # Vulnerable Bank Application 🏦
 
 A deliberately vulnerable web application for practicing application security testing of Web, APIs and LLMs, secure code review and implementing security in CI/CD pipelines.

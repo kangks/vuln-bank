@@ -1,4 +1,5 @@
-FROM python:3.9-slim
+# Training fork: INTENTIONALLY VULNERABLE. Localhost only.
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 
 ENV PYTHONUNBUFFERED=1
 
@@ -18,8 +19,11 @@ RUN mkdir -p static/uploads templates
 COPY . .
 
 # Ensure uploads directory exists and has proper permissions
-RUN chmod 777 static/uploads
-RUN chmod +x /app/start.sh
+RUN useradd --system --no-create-home lab \
+    && chown -R lab static/uploads \
+    && chmod +x /app/start.sh
+
+USER lab
 
 EXPOSE 5000
 
